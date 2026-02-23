@@ -1,25 +1,25 @@
 # Quickstart
 
-This guide will help you get TaskMaster up and running quickly.
+This guide will help you get DAGForge up and running quickly.
 
 ## 1) Download Release Package (Recommended)
 
 ```bash
 # Download from GitHub Releases (replace version as needed)
-curl -LO https://github.com/CHAK-MING/taskmaster/releases/download/0.1.0-beta/taskmaster-0.1.0-beta-linux-x86_64.tar.gz
-tar -xzf taskmaster-0.1.0-beta-linux-x86_64.tar.gz
-cd taskmaster-0.1.0-beta-linux-x86_64
+curl -LO https://github.com/CHAK-MING/dagforge/releases/download/0.1.0-beta/dagforge-0.1.0-beta-linux-x86_64.tar.gz
+tar -xzf dagforge-0.1.0-beta-linux-x86_64.tar.gz
+cd dagforge-0.1.0-beta-linux-x86_64
 ```
 
-Binary: `./bin/taskmaster`
+Binary: `./bin/dagforge`
 
 ## 2) Prepare MySQL
 
 ```sql
 -- Run as MySQL root
-CREATE DATABASE taskmaster CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-CREATE USER 'taskmaster'@'%' IDENTIFIED BY 'taskmaster';
-GRANT ALL PRIVILEGES ON taskmaster.* TO 'taskmaster'@'%';
+CREATE DATABASE dagforge CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE USER 'dagforge'@'%' IDENTIFIED BY 'dagforge';
+GRANT ALL PRIVILEGES ON dagforge.* TO 'dagforge'@'%';
 FLUSH PRIVILEGES;
 ```
 
@@ -27,25 +27,25 @@ FLUSH PRIVILEGES;
 
 ```bash
 cp system_config.toml my_config.local.toml
-export TASKMASTER_CONFIG=my_config.local.toml
+export DAGFORGE_CONFIG=my_config.local.toml
 ```
 
 ## 4) Init DB + Validate DAGs
 
 ```bash
-taskmaster db init
-taskmaster validate
+dagforge db init
+dagforge validate
 ```
 
 ## 5) Start Service (Release Package)
 
 ```bash
-taskmaster serve start
+dagforge serve start
 
 # Optional overrides
-taskmaster serve start --log-level debug --shards 4
+dagforge serve start --log-level debug --shards 4
 # Daemon mode
-taskmaster serve start --daemon --log-file taskmaster.log
+dagforge serve start --daemon --log-file dagforge.log
 ```
 
 API/UI: `http://127.0.0.1:8888`
@@ -53,9 +53,9 @@ API/UI: `http://127.0.0.1:8888`
 ## 6) Trigger and Inspect
 
 ```bash
-taskmaster trigger hello_world --wait
-taskmaster inspect hello_world --latest
-taskmaster logs hello_world --latest
+dagforge trigger hello_world --wait
+dagforge inspect hello_world --latest
+dagforge logs hello_world --latest
 ```
 
 ## Alternative: Build From Source
@@ -63,12 +63,12 @@ taskmaster logs hello_world --latest
 ```bash
 cmake --preset default
 cmake --build --preset default
-./build/bin/taskmaster serve start
+./build/bin/dagforge serve start
 ```
 
 ## Alternative: Docker Compose
 
 ```bash
 docker compose up -d
-docker compose logs -f taskmaster
+docker compose logs -f dagforge
 ```
