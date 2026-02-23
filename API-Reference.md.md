@@ -56,7 +56,7 @@ This document describes the currently implemented HTTP and WebSocket APIs.
 
 ## 🔌 WebSocket API
 
-TaskMaster accepts WebSocket upgrades when the HTTP server receives an upgrade request.  
+DAGForge accepts WebSocket upgrades when the HTTP server receives an upgrade request.  
 In practice, clients should use:
 
 - `ws://127.0.0.1:8888/ws`
