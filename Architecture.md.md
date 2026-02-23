@@ -1,6 +1,6 @@
 # Architecture
 
-TaskMaster is a high-performance DAG (Directed Acyclic Graph) workflow orchestrator built with modern C++23. It is inspired by the architecture of Apache Airflow but optimized for performance and low-latency execution.
+DAGForge is a high-performance DAG (Directed Acyclic Graph) workflow orchestrator built with modern C++23. It is inspired by the architecture of Apache Airflow but optimized for performance and low-latency execution.
 
 ## Core Concepts
 
@@ -33,19 +33,19 @@ TaskMaster is a high-performance DAG (Directed Acyclic Graph) workflow orchestra
 
 ## Development Conventions
 
-- **Concurrency:** Prefer sharding and message passing (Event Bus) over global locks. Use `taskmaster::Runtime` to schedule coroutines on specific shards.
-- **Async Programming:** Use C++20 coroutines (`taskmaster::Result<T>` and `async_yield`/`async_sleep`).
-- **Error Handling:** Use `taskmaster::Result<T>` (based on `std::expected`) for error propagation.
+- **Concurrency:** Prefer sharding and message passing (Event Bus) over global locks. Use `dagforge::Runtime` to schedule coroutines on specific shards.
+- **Async Programming:** Use C++20 coroutines (`dagforge::Result<T>` and `async_yield`/`async_sleep`).
+- **Error Handling:** Use `dagforge::Result<T>` (based on `std::expected`) for error propagation.
 - **Configuration:** All system configurations are in TOML and mapped to structs via `glaze`.
 - **DAG Definitions:** Located in the `dags/` directory as TOML files.
 - **Formatting:** Adhere to `.clang-format` and `.clang-tidy` rules.
 
 ## Key Directory Structure
 
-- `include/taskmaster/core/`: Runtime, shards, and low-level async primitives.
-- `include/taskmaster/dag/`: DAG logic, validation, and run management.
-- `include/taskmaster/executor/`: Task execution implementations (Shell, Docker, etc.).
-- `include/taskmaster/scheduler/`: Cron scheduling and task dispatching.
-- `src/taskmaster/app/http/`: Custom async HTTP server and REST API.
+- `include/dagforge/core/`: Runtime, shards, and low-level async primitives.
+- `include/dagforge/dag/`: DAG logic, validation, and run management.
+- `include/dagforge/executor/`: Task execution implementations (Shell, Docker, etc.).
+- `include/dagforge/scheduler/`: Cron scheduling and task dispatching.
+- `src/dagforge/app/http/`: Custom async HTTP server and REST API.
 - `web-ui/src/`: Frontend React components and hooks.
 - `dags/`: Example DAG definitions.
