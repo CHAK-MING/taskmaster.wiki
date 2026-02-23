@@ -1,6 +1,6 @@
 # Development & Contributing
 
-We welcome contributions! TaskMaster is fully open source (Apache 2.0), and we encourage the community to:
+We welcome contributions! DAGForge is fully open source (Apache 2.0), and we encourage the community to:
 
 - Report bugs and suggest features.
 - Improve documentation.
@@ -28,7 +28,7 @@ cmake --build --preset default
 
 ### Running the Service
 ```bash
-./build/bin/taskmaster serve -c system_config.toml
+./build/bin/dagforge serve -c system_config.toml
 ```
 
 ### Web UI Development
@@ -41,7 +41,7 @@ npm run dev
 ### Running Tests
 ```bash
 # Ensure tests are enabled in CMake
-cmake -DTASKMASTER_ENABLE_TESTS=ON --preset default
+cmake -DDAGFORGE_ENABLE_TESTS=ON --preset default
 cmake --build --preset default
 ctest --test-dir build
 ```
@@ -49,4 +49,4 @@ ctest --test-dir build
 ## Resources
 
 - **[Changelog](../CHANGELOG.md)** - See recent notable updates.
-- **[GitHub Issues](https://github.com/CHAK-MING/taskmaster/issues)** - Report bugs or request features.
+- **[GitHub Issues](https://github.com/CHAK-MING/dagforge/issues)** - Report bugs or request features.
