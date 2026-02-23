@@ -1,6 +1,6 @@
 # User Guide
 
-This guide provides detailed instructions on using TaskMaster, covering DAG definitions, trigger rules, XCom, and more.
+This guide provides detailed instructions on using DAGForge, covering DAG definitions, trigger rules, XCom, and more.
 
 ## DAG Hot-Reload
 
@@ -125,33 +125,33 @@ trigger_rule = "one_success"
 
 ```bash
 # Service
-taskmaster serve start  [-c file] [--daemon/-d] [--log-file path] [--no-api] [--log-level trace|debug|info|warn|error] [--shards N]
-taskmaster serve status [-c file] [--json]
-taskmaster serve stop   [-c file] [--timeout N] [--force]
+dagforge serve start  [-c file] [--daemon/-d] [--log-file path] [--no-api] [--log-level trace|debug|info|warn|error] [--shards N]
+dagforge serve status [-c file] [--json]
+dagforge serve stop   [-c file] [--timeout N] [--force]
 
 # Trigger & Test
-taskmaster trigger <dag_id> [--wait] [-e execution_date] [--no-api] [--json]
-taskmaster test <dag_id> <task_id> [--json]
+dagforge trigger <dag_id> [--wait] [-e execution_date] [--no-api] [--json]
+dagforge test <dag_id> <task_id> [--json]
 
 # Listing
-taskmaster list dags  [--include-stale] [--limit N] [--json]
-taskmaster list runs  [dag_id] [--state failed|success|running] [--limit N] [--json]
-taskmaster list tasks [dag_id] [--json]
+dagforge list dags  [--include-stale] [--limit N] [--json]
+dagforge list runs  [dag_id] [--state failed|success|running] [--limit N] [--json]
+dagforge list tasks [dag_id] [--json]
 
 # Inspection and Logs
-taskmaster inspect <dag_id> [--run id|--latest] [--xcom] [--details] [--json]
-taskmaster logs <dag_id> [--run id|--latest] [--task task_id] [--attempt N] [-f|--follow] [--short-time] [--json]
+dagforge inspect <dag_id> [--run id|--latest] [--xcom] [--details] [--json]
+dagforge logs <dag_id> [--run id|--latest] [--task task_id] [--attempt N] [-f|--follow] [--short-time] [--json]
 
 # DAG Control
-taskmaster pause <dag_id> [--json]
-taskmaster unpause <dag_id> [--json]
-taskmaster clear <dag_id> --run <run_id> [--task id|--failed|--all] [--downstream] [--json]
+dagforge pause <dag_id> [--json]
+dagforge unpause <dag_id> [--json]
+dagforge clear <dag_id> --run <run_id> [--task id|--failed|--all] [--downstream] [--json]
 
 # Database
-taskmaster db init
-taskmaster db migrate
-taskmaster db prune-stale [--dry-run]
+dagforge db init
+dagforge db migrate
+dagforge db prune-stale [--dry-run]
 
 # Validate
-taskmaster validate [-c file | -f dag.toml] [--json]
+dagforge validate [-c file | -f dag.toml] [--json]
 ```
